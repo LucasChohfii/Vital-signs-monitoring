@@ -29,6 +29,12 @@ O **Sistema de Monitoramento de Sinais Vitais** foi projetado para o monitoramen
 3. Emparelhe o módulo Bluetooth com seu dispositivo móvel ou PC.
 4. Abra o script em Python para receber os dados e registrá-los em um arquivo Excel.
 
+## Processamento de Sinais e Atualizações
+
+- **Detecção Real de Batimentos (BPM):** Utiliza o algoritmo de detecção de picos (`checkForBeat`) da biblioteca SparkFun MAX3010x sobre o sinal infravermelho contínuo, calculando o intervalo real entre batimentos (`millis()`) com média móvel das últimas 4 leituras.
+- **Cálculo de Oxigenação (SpO2):** Separa as componentes pulsátil (AC) e contínua (DC) dos sinais vermelho e infravermelho por meio de filtro passa-baixa e cálculo RMS a cada 100 amostras.
+- **Tratamento de Dados no Python:** O script `Dados_Excel_Arduino.py` filtra o período inicial de estabilização do sensor antes de registrar os valores válidos com timestamp na planilha Excel.
+
 ## Montagem no tinkercad
 
 ![Image](https://github.com/user-attachments/assets/ee258ffd-e552-4397-bbe3-9d1ffd809c01)
@@ -102,6 +108,11 @@ The **Vital Signs Monitoring System** is designed for continuous monitoring of h
 3. Pair the Bluetooth module with your mobile or PC.
 4. Open the Python script to receive the data and log it in an Excel file.
 
+## Signal Processing & Updates
+
+- **Real-Time Beat Detection (BPM):** Uses the peak detection algorithm (`checkForBeat`) from the SparkFun MAX3010x library over continuous infrared readings, measuring real inter-beat intervals (`millis()`) with a 4-beat moving average.
+- **Oxygen Saturation Calculation (SpO2):** Separates pulsatile (AC) and baseline (DC) components from red and infrared signals using a low-pass filter and RMS calculation over 100-sample windows.
+- **Python Data Filtering:** The `Dados_Excel_Arduino.py` script filters out the initial sensor stabilization period before logging valid readings with timestamps into the Excel spreadsheet.
 
 ## Tinkercad assembly
 
